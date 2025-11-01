@@ -279,7 +279,6 @@ Many list endpoints support pagination and filtering via query parameters:
 
 ## 📘 Example Authentication Flow
 
-```bash
 # 1️⃣ Login to get tokens
 POST /auth/login
 {
@@ -594,7 +593,7 @@ Maintain `CHANGELOG.md` for notable updates, migrations, and breaking changes.
 ---
 
 ## 📂 Project Structure# 📁 Project Structure — IMS_2
-
+```
 ims_2/
 ├── api/                             # ⚙️ FastAPI Backend
 │   ├── __pycache__/
@@ -748,10 +747,98 @@ ims_2/
 ├── .gitignore
 └── README.md
 
-
+```
 
 
 Investor Side
+
+---
+
+## 🧭 Investor Side — Layout & Navigation Pages
+
+### 🧩 Base Page (Layout & Routing)
+
+**Path:**  
+`investor/src/pages/base/Base.tsx`
+
+**Description:**  
+The **Base component** acts as the central layout and routing container for the investor-side application.  
+It controls page navigation, authentication verification, and mobile responsiveness for all investor pages including Home, Investments, Documents, Offerings, Help, Emails, and Profile.
+
+**Features:**
+- Defines the layout structure (Header, Sidebar, and Main Content).  
+- Handles **routing logic** and maps URLs to respective pages.  
+- Manages **authentication** using cookies (`access_token`, `role_name`).  
+- Supports **mobile sidebar toggle** for smaller screens.  
+- Uses `useLocation` and `useNavigate` for route control.  
+- Clean and responsive Tailwind CSS layout.
+
+---
+
+### 🧭 Header Component
+
+**Path:**  
+`investor/src/pages/base/header.tsx`
+
+**Description:**  
+The **Header component** provides top-level navigation, user controls, and responsive menu behavior.  
+It includes both desktop navigation and an animated mobile dropdown powered by Framer Motion.
+
+**Features:**
+- Dynamic navigation menu with page highlighting.  
+- Mobile menu toggle with animation (`framer-motion`).  
+- Integrated logout and profile access via icons.  
+- Uses `lucide-react` icons (`Menu`, `Settings`, `LogOut`, `HelpCircle`).  
+- Opens **Settings/Profile Modal** for user preferences.  
+- Displays the RaisonBerg logo prominently.  
+- Uses `Cookies` for displaying user information.  
+- Responsive and mobile-friendly header layout.
+
+---
+
+### 🧱 Sidebar Component
+
+**Path:**  
+`investor/src/pages/base/sidebar.tsx`
+
+**Description:**  
+The **Sidebar** provides a fixed side panel containing the RaisonBerg logo and future navigation links.  
+Currently simplified for design consistency, it serves as the base for future sidebar expansions.
+
+**Features:**
+- Displays the official **RaisonBerg logo**.  
+- Prepared structure for adding navigation or quick links.  
+- Uses Tailwind CSS for styling and responsiveness.  
+- Integrates seamlessly with the Base layout.  
+- Hidden on mobile, visible on larger screens (`md+`).  
+
+---
+
+### ⚙️ App Routing Setup
+
+**Path:**  
+`investor/src/App.tsx`
+
+**Description:**  
+Defines the complete routing structure for the **Investor Panel** using `react-router-dom`.  
+Each route corresponds to a key section within the investor dashboard.
+
+**Features:**
+- Centralized routing for all investor pages:
+  - `/home`
+  - `/investments`
+  - `/documents`
+  - `/offerings`
+  - `/emails`
+  - `/help`
+  - `/profile`
+  - `/login`
+- Redirects unknown routes to `/home` for error-free navigation.  
+- Uses `<Navigate>` for default redirects.  
+- Integrates `Base` as the primary container for authenticated routes.  
+
+---
+
 
 ## 🧾 Investor Side — Login Page
 
@@ -887,6 +974,83 @@ It provides a clean and intuitive interface for updating essential information w
 This page empowers investors to manage their personal and security information within the **RaisonBerg Investment Management System**, ensuring both convenience and privacy.
 
 
+Admin side
+
+---
+
+### 🧩 Base Page (Layout & Routing)
+
+**Path:**  
+`admin/src/pages/base/Base.tsx`
+
+**Description:**  
+The **Base component** serves as the primary layout and routing container for all major admin pages (Dashboard, Staff, Investors, Investments, Documents, and Settings).  
+It ensures consistent navigation, authentication checks, and responsive design across the admin interface.
+
+**Features:**
+- Centralized page management and routing logic.  
+- Responsive sidebar for navigation (desktop + mobile drawer).  
+- Header bar for mobile view with page title and menu toggle.  
+- Role-based authentication check using cookies.  
+- Smooth navigation using React Router and Lucide icons.  
+- Clean Tailwind-based layout with sticky top bar.
+
+---
+
+### 🧭 Sidebar Component
+
+**Path:**  
+`admin/src/pages/base/sidebar.tsx`
+
+**Description:**  
+The **Sidebar** component provides a structured navigation menu for the admin panel.  
+It includes icons, active state highlights, and responsive design for mobile and desktop.
+
+**Features:**
+- Lucide icons for each navigation item (Dashboard, Staff, Investors, etc.).  
+- Active link highlighting based on the current route.  
+- Collapsible drawer for mobile view.  
+- Dynamic navigation using `useNavigate()` and `useLocation()`.  
+- Branded logo section at the top.  
+
+---
+
+### 🧾 Register Staff Component
+
+**Path:**  
+`admin/src/pages/forms/register.tsx`
+
+**Description:**  
+The **RegisterStaff** component handles multi-step registration of new staff or investors.  
+It uses two subpages (`register_page1.tsx` and `register_page2.tsx`) to collect login credentials and personal details.
+
+**Features:**
+- Two-step registration workflow (Login → Details).  
+- File upload with Base64 image encoding.  
+- Axios API integration for backend registration.  
+- React Query for automatic cache invalidation.  
+- Validation and error handling with `showToast`.  
+- Role-based payload customization (e.g., investor fields).  
+- Tailwind-styled responsive form layout.
+
+---
+
+### ⚙️ App Routing Setup
+
+**Path:**  
+`admin/src/App.tsx`
+
+**Description:**  
+Defines the routing structure for the admin panel using **React Router**.  
+Each major section (`Dashboard`, `Staff`, `Investors`, `Investments`, `Documents`, `Settings`, `Login`) is mapped to a route.
+
+**Features:**
+- Centralized routing via `react-router-dom`.  
+- Supports role-based route redirection.  
+- Imports `Base` component as the main container for authenticated routes.  
+- Clean URL mapping for all core pages.  
+
+---
 
 
 
